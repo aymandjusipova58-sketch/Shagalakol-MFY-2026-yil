@@ -1,0 +1,639 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>Shag'alakol MFY 2026</title>
+<style>
+:root {
+  --bg:#f1f5f9; --card:#fff; --navy:#10243a;
+  --blue:#1769aa; --cyan:#20b8c8; --text:#172b42;
+  --muted:#718096; --border:#e2e8f0; --red:#dc4545;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  background:linear-gradient(120deg,#10243a,#1769aa);
+  color:white;padding:22px 18px;
+}
+.header-inner {max-width:1100px;margin:auto}
+header h1 {margin:0;font-size:23px}
+header p {margin:7px 0 0;color:#d5e8f5;font-size:13px}
+.container {max-width:1100px;margin:20px auto;padding:0 14px}
+.stats {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  margin-bottom:18px;
+}
+.stat {
+  background:white;border-radius:13px;padding:16px;
+  box-shadow:0 3px 12px #10243a0d;
+}
+.stat strong {display:block;font-size:25px;color:var(--blue)}
+.stat span {font-size:12px;color:var(--muted)}
+.tabs {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab {
+  border:0;background:white;padding:12px 16px;border-radius:9px;
+  color:var(--text);font-weight:bold;cursor:pointer;
+}
+.tab.active {background:var(--blue);color:white}
+.panel {
+  background:white;border-radius:14px;padding:18px;
+  box-shadow:0 3px 14px #10243a0c;margin-bottom:18px;
+}
+.panel h2 {font-size:19px;margin:0 0 16px}
+.section-title {
+  font-size:14px;font-weight:bold;color:var(--blue);
+  border-bottom:1px solid var(--border);padding-bottom:9px;
+  margin:20px 0 13px;
+}
+.grid {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.field {display:flex;flex-direction:column;gap:6px}
+.field.full {grid-column:1/-1}
+label {font-size:13px;font-weight:bold;color:#40546a}
+input,select,textarea {
+  width:100%;min-width:0;padding:12px;
+  border:1px solid #ccd6e0;border-radius:8px;
+  background:white;color:var(--text);font-size:15px;
+}
+input:focus,select:focus,textarea:focus {
+  outline:2px solid #8ed9e5;border-color:var(--blue);
+}
+button {font-size:14px}
+.btn {
+  border:0;border-radius:8px;padding:11px 16px;
+  font-weight:bold;cursor:pointer;background:var(--blue);color:white;
+}
+.btn.secondary {background:#e8f1f8;color:var(--blue)}
+.btn.danger {background:#fff0f0;color:var(--red)}
+.btn.success {background:#13845b;color:white}
+.actions {display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.member {
+  border:1px solid var(--border);border-radius:10px;
+  padding:14px;margin:12px 0;background:#fafcfe;
+}
+.member-head {display:flex;justify-content:space-between;align-items:center;gap:8px}
+.member-head strong {font-size:14px}
+.records {display:flex;flex-direction:column;gap:10px}
+.record {
+  border:1px solid var(--border);border-radius:10px;padding:14px;
+}
+.record h3 {font-size:16px;margin:0 0 7px}
+.record p {font-size:13px;color:var(--muted);margin:5px 0}
+.record-actions {display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.hidden {display:none!important}
+.note {font-size:12px;color:var(--muted);line-height:1.5}
+.empty {padding:25px;text-align:center;color:var(--muted)}
+footer {text-align:center;padding:20px;color:var(--muted);font-size:12px}
+@media(max-width:600px) {
+  .grid {grid-template-columns:1fr}
+  .stats {gap:7px}
+  .stat {padding:12px}
+  .stat strong {font-size:21px}
+  .tab {flex:1;padding:11px 7px;font-size:12px}
+  .panel {padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>🏛️ SHAG'ALAKOL MFY</h1>
+    <p>2026-yil | Mahalla boshqaruv tizimi</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="stats">
+    <div class="stat"><strong id="staffCount">0</strong><span>Xodimlar</span></div>
+    <div class="stat"><strong id="streetCount">39</strong><span>Ko'chalar</span></div>
+    <div class="stat"><strong id="houseCount">0</strong><span>Xonadonlar</span></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="staff">👥 Xodimlar</button>
+    <button class="tab" data-tab="streets">🛣️ Ko'chalar</button>
+    <button class="tab" data-tab="houses">🏠 Xonadonlar</button>
+  </div>
+
+  <section id="staff" class="panel">
+    <h2>MFY xodimlari</h2>
+    <form id="staffForm">
+      <input type="hidden" id="staffId">
+      <div class="grid">
+        <div class="field">
+          <label for="staffRole">Lavozimi</label>
+          <select id="staffRole" required>
+            <option value="">Lavozimni tanlang</option>
+            <option>Mahalla raisi</option>
+            <option>Hokim yordamchisi</option>
+            <option>Yoshlar yetakchisi</option>
+            <option>Xotin-qizlar faoli</option>
+            <option>Profilaktika inspektori</option>
+            <option>Ijtimoiy xodim</option>
+            <option>Boshqa xodim</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="staffName">F.I.Sh.</label>
+          <input id="staffName" required placeholder="To'liq ism familiya">
+        </div>
+        <div class="field">
+          <label for="staffPhone">Telefon raqami</label>
+          <input id="staffPhone" type="tel" placeholder="+998...">
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit" id="staffSave">Xodimni saqlash</button>
+        <button class="btn secondary" type="button" onclick="resetStaff()">Tozalash</button>
+      </div>
+    </form>
+    <div class="section-title">Ro'yxat</div>
+    <div id="staffList" class="records"></div>
+  </section>
+
+  <section id="streets" class="panel hidden">
+    <h2>39 ta ko'cha</h2>
+    <div class="field">
+      <label for="streetSelect">Ko'chani tanlang</label>
+      <select id="streetSelect">
+        <option value="">Ko'chani tanlang</option>
+      </select>
+    </div>
+    <div class="section-title">Tanlangan ko'cha xonadonlari</div>
+    <div id="streetHouses" class="records">
+      <div class="empty">Avval ko'chani tanlang.</div>
+    </div>
+  </section>
+
+  <section id="houses" class="panel hidden">
+    <h2>Xonadon va oila ma'lumotlari</h2>
+    <form id="houseForm">
+      <input type="hidden" id="houseId">
+
+      <div class="section-title">Xonadon ma'lumotlari</div>
+      <div class="grid">
+        <div class="field">
+          <label for="houseStreet">Ko'cha</label>
+          <select id="houseStreet" required>
+            <option value="">Ko'chani tanlang</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="houseNumber">Xonadon raqami</label>
+          <input id="houseNumber" required placeholder="Masalan: 15">
+        </div>
+        <div class="field full">
+          <label for="headName">Xonadon egasi F.I.Sh.</label>
+          <input id="headName" required placeholder="To'liq ism familiya">
+        </div>
+      </div>
+
+      <div class="section-title">Xonadon egasining hujjatlari</div>
+      <div class="grid">
+        <div class="field">
+          <label for="headPassport">Pasport seriya va raqami</label>
+          <input id="headPassport" placeholder="AA1234567">
+        </div>
+        <div class="field">
+          <label for="headPinfl">JSHSHIR</label>
+          <input id="headPinfl" inputmode="numeric" maxlength="14" placeholder="14 ta raqam">
+        </div>
+        <div class="field">
+          <label for="headPhone">Telefon raqami</label>
+          <input id="headPhone" type="tel" placeholder="+998...">
+        </div>
+      </div>
+
+      <div class="field full" style="margin-top:13px">
+        <label for="houseNote">Izoh</label>
+        <textarea id="houseNote" rows="2" placeholder="Qo'shimcha ma'lumot..."></textarea>
+      </div>
+
+      <div class="section-title">Oila a'zolari</div>
+      <div id="members"></div>
+      <button type="button" class="btn secondary" onclick="addMember()">＋ Oila a'zosi qo'shish</button>
+
+      <div class="actions">
+        <button type="submit" class="btn success" id="houseSave">Xonadonni saqlash</button>
+        <button type="button" class="btn secondary" onclick="resetHouse()">Tozalash</button>
+      </div>
+    </form>
+
+    <div class="section-title">Saqlangan xonadonlar</div>
+    <div class="grid" style="margin-bottom:13px">
+      <div class="field">
+        <label for="filterStreet">Ko'cha bo'yicha saralash</label>
+        <select id="filterStreet">
+          <option value="">Barcha ko'chalar</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="houseSearch">Qidirish</label>
+        <input id="houseSearch" placeholder="Ism yoki xonadon raqami">
+      </div>
+    </div>
+    <div id="houseList" class="records"></div>
+  </section>
+
+  <p class="note">
+    Eslatma: bu dastur hozircha qurilmada mahalliy saqlashdan foydalanadi.
+    Brauzer ma'lumotlari o'chirilsa, yozuvlar yo'qolishi mumkin.
+  </p>
+</div>
+
+<footer>Shag'alakol MFY | 2026</footer>
+
+<script>
+"use strict";
+
+const streets = [
+"Energetik.pr","Altinko'l","Babur","Bekler","Bes qala",
+"Erikzar","Erkinlik","Jayran","Jiydeli baysın","Qaratal",
+"Kegeyli","Lalazar","Marat Nurmuxammedov.pr","Mashaal",
+"Mashaal 1","Mashaal 2","Mevazor","Marat Nurmuxammedov",
+"Murab","Mustaqillik","Nodirabegim","Parvoz","Sazanlı",
+"Sayxun","Taza elat","Temur Malik","Toqımashılıq","Tumar",
+"Ferdavsiy","Xalqlar dostlıg'ı","Xodjeliskaya","Xojalar",
+"Xamid Olimjon","Shag'alakol","Shıg'ıs","Energetik",
+"Energetik.pr 2","Yulduz","Yakka saray"
+];
+
+const KEY = "shagalakol_mfy_2026_data";
+
+let data = {staff:[], houses:[]};
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      data.staff = Array.isArray(parsed.staff) ? parsed.staff : [];
+      data.houses = Array.isArray(parsed.houses) ? parsed.houses : [];
+    }
+  } catch (e) {
+    alert("Saqlangan ma'lumotlarni o'qishda xatolik yuz berdi.");
+  }
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data));
+    updateStats();
+    return true;
+  } catch (e) {
+    alert("Saqlash amalga oshmadi. Qurilma xotirasini tekshiring.");
+    return false;
+  }
+}
+
+function makeId() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function fillStreetOptions() {
+  const ids = ["streetSelect","houseStreet","filterStreet"];
+  ids.forEach(id => {
+    const select = document.getElementById(id);
+    const first = select.options[0].outerHTML;
+    select.innerHTML = first + streets.map(s =>
+      `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`
+    ).join("");
+  });
+}
+
+function updateStats() {
+  document.getElementById("staffCount").textContent = data.staff.length;
+  document.getElementById("houseCount").textContent = data.houses.length;
+}
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    ["staff","streets","houses"].forEach(id => {
+      document.getElementById(id).classList.toggle("hidden", id !== button.dataset.tab);
+    });
+  });
+});
+
+/* XODIMLAR */
+
+function resetStaff() {
+  document.getElementById("staffForm").reset();
+  document.getElementById("staffId").value = "";
+  document.getElementById("staffSave").textContent = "Xodimni saqlash";
+}
+
+document.getElementById("staffForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const id = document.getElementById("staffId").value;
+  const item = {
+    id: id || makeId(),
+    role: document.getElementById("staffRole").value,
+    name: document.getElementById("staffName").value.trim(),
+    phone: document.getElementById("staffPhone").value.trim()
+  };
+
+  if (!item.role || !item.name) {
+    alert("Lavozim va F.I.Sh. kiritilishi shart.");
+    return;
+  }
+
+  if (id) {
+    const index = data.staff.findIndex(x => x.id === id);
+    if (index !== -1) data.staff[index] = item;
+  } else {
+    data.staff.push(item);
+  }
+
+  if (saveData()) {
+    resetStaff();
+    renderStaff();
+    alert("Xodim muvaffaqiyatli saqlandi.");
+  }
+});
+
+function renderStaff() {
+  const box = document.getElementById("staffList");
+  if (!data.staff.length) {
+    box.innerHTML = '<div class="empty">Hozircha xodimlar kiritilmagan.</div>';
+    return;
+  }
+
+  box.innerHTML = data.staff.map(x => `
+    <div class="record">
+      <h3>${escapeHTML(x.name)}</h3>
+      <p>${escapeHTML(x.role)}</p>
+      <p>☎ ${escapeHTML(x.phone || "Telefon kiritilmagan")}</p>
+      <div class="record-actions">
+        <button class="btn secondary" onclick="editStaff('${x.id}')">Tahrirlash</button>
+        <button class="btn danger" onclick="deleteStaff('${x.id}')">O'chirish</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function editStaff(id) {
+  const x = data.staff.find(v => v.id === id);
+  if (!x) return;
+  document.getElementById("staffId").value = x.id;
+  document.getElementById("staffRole").value = x.role;
+  document.getElementById("staffName").value = x.name;
+  document.getElementById("staffPhone").value = x.phone;
+  document.getElementById("staffSave").textContent = "O'zgarishni saqlash";
+  document.querySelector('[data-tab="staff"]').click();
+  document.getElementById("staffForm").scrollIntoView({behavior:"smooth"});
+}
+
+function deleteStaff(id) {
+  if (!confirm("Ushbu xodimni o'chirmoqchimisiz?")) return;
+  data.staff = data.staff.filter(x => x.id !== id);
+  if (saveData()) renderStaff();
+}
+
+/* OILA A'ZOLARI */
+
+function addMember(member = {}) {
+  const box = document.getElementById("members");
+  const div = document.createElement("div");
+  div.className = "member";
+
+  div.innerHTML = `
+    <div class="member-head">
+      <strong>Oila a'zosi</strong>
+      <button type="button" class="btn danger remove-member">O'chirish</button>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <div class="field full">
+        <label>F.I.Sh.</label>
+        <input class="m-name" required placeholder="To'liq ism familiya">
+      </div>
+      <div class="field">
+        <label>Qarindoshligi</label>
+        <select class="m-relation">
+          <option value="">Tanlang</option>
+          <option>Turmush o'rtog'i</option>
+          <option>O'g'li</option>
+          <option>Qizi</option>
+          <option>Otasi</option>
+          <option>Onasi</option>
+          <option>Akasi</option>
+          <option>Ukasi</option>
+          <option>Opasi</option>
+          <option>Singlisi</option>
+          <option>Boshqa</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Tug'ilgan yili</label>
+        <input class="m-year" type="number" min="1900" max="2100" placeholder="Masalan: 2005">
+      </div>
+      <div class="field">
+        <label>Pasport seriya va raqami</label>
+        <input class="m-passport" placeholder="AA1234567">
+      </div>
+      <div class="field">
+        <label>JSHSHIR</label>
+        <input class="m-pinfl" inputmode="numeric" maxlength="14" placeholder="14 ta raqam">
+      </div>
+      <div class="field full">
+        <label>Telefon raqami</label>
+        <input class="m-phone" type="tel" placeholder="+998...">
+      </div>
+    </div>
+  `;
+
+  div.querySelector(".m-name").value = member.name || "";
+  div.querySelector(".m-relation").value = member.relation || "";
+  div.querySelector(".m-year").value = member.year || "";
+  div.querySelector(".m-passport").value = member.passport || "";
+  div.querySelector(".m-pinfl").value = member.pinfl || "";
+  div.querySelector(".m-phone").value = member.phone || "";
+
+  div.querySelector(".remove-member").addEventListener("click", () => div.remove());
+  box.appendChild(div);
+}
+
+function readMembers() {
+  return [...document.querySelectorAll("#members .member")].map(div => ({
+    name: div.querySelector(".m-name").value.trim(),
+    relation: div.querySelector(".m-relation").value,
+    year: div.querySelector(".m-year").value,
+    passport: div.querySelector(".m-passport").value.trim(),
+    pinfl: div.querySelector(".m-pinfl").value.trim(),
+    phone: div.querySelector(".m-phone").value.trim()
+  }));
+}
+
+/* XONADONLAR */
+
+function resetHouse() {
+  document.getElementById("houseForm").reset();
+  document.getElementById("houseId").value = "";
+  document.getElementById("members").innerHTML = "";
+  document.getElementById("houseSave").textContent = "Xonadonni saqlash";
+}
+
+document.getElementById("houseForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const id = document.getElementById("houseId").value;
+  const item = {
+    id: id || makeId(),
+    street: document.getElementById("houseStreet").value,
+    number: document.getElementById("houseNumber").value.trim(),
+    head: document.getElementById("headName").value.trim(),
+    passport: document.getElementById("headPassport").value.trim(),
+    pinfl: document.getElementById("headPinfl").value.trim(),
+    phone: document.getElementById("headPhone").value.trim(),
+    note: document.getElementById("houseNote").value.trim(),
+    members: readMembers()
+  };
+
+  if (!item.street || !item.number || !item.head) {
+    alert("Ko'cha, xonadon raqami va xonadon egasining F.I.Sh. majburiy.");
+    return;
+  }
+
+  if (item.pinfl && !/^\d{14}$/.test(item.pinfl)) {
+    alert("Xonadon egasining JSHSHIR raqami 14 ta raqamdan iborat bo'lishi kerak.");
+    return;
+  }
+
+  for (const m of item.members) {
+    if (m.pinfl && !/^\d{14}$/.test(m.pinfl)) {
+      alert("Oila a'zolaridan birining JSHSHIR raqami 14 ta raqam emas.");
+      return;
+    }
+  }
+
+  if (id) {
+    const index = data.houses.findIndex(x => x.id === id);
+    if (index !== -1) data.houses[index] = item;
+  } else {
+    data.houses.push(item);
+  }
+
+  if (saveData()) {
+    resetHouse();
+    renderHouses();
+    renderStreetHouses();
+    alert("Xonadon muvaffaqiyatli saqlandi.");
+  }
+});
+
+function renderHouses() {
+  const box = document.getElementById("houseList");
+  const filter = document.getElementById("filterStreet").value;
+  const search = document.getElementById("houseSearch").value.toLowerCase().trim();
+
+  const list = data.houses.filter(x =>
+    (!filter || x.street === filter) &&
+    (!search || (x.head + " " + x.number + " " + x.street).toLowerCase().includes(search))
+  );
+
+  if (!list.length) {
+    box.innerHTML = '<div class="empty">Xonadonlar topilmadi.</div>';
+    return;
+  }
+
+  box.innerHTML = list.map(x => `
+    <div class="record">
+      <h3>${escapeHTML(x.street)} — ${escapeHTML(x.number)}-xonadon</h3>
+      <p><b>Xonadon egasi:</b> ${escapeHTML(x.head)}</p>
+      <p><b>Telefon:</b> ${escapeHTML(x.phone || "Kiritilmagan")}</p>
+      <p><b>Oila a'zolari:</b> ${x.members.length} nafar</p>
+      <div class="record-actions">
+        <button class="btn secondary" onclick="editHouse('${x.id}')">Tahrirlash</button>
+        <button class="btn danger" onclick="deleteHouse('${x.id}')">O'chirish</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function editHouse(id) {
+  const x = data.houses.find(v => v.id === id);
+  if (!x) return;
+
+  document.getElementById("houseId").value = x.id;
+  document.getElementById("houseStreet").value = x.street;
+  document.getElementById("houseNumber").value = x.number;
+  document.getElementById("headName").value = x.head;
+  document.getElementById("headPassport").value = x.passport || "";
+  document.getElementById("headPinfl").value = x.pinfl || "";
+  document.getElementById("headPhone").value = x.phone || "";
+  document.getElementById("houseNote").value = x.note || "";
+  document.getElementById("members").innerHTML = "";
+  (x.members || []).forEach(m => addMember(m));
+
+  document.getElementById("houseSave").textContent = "O'zgarishni saqlash";
+  document.querySelector('[data-tab="houses"]').click();
+  document.getElementById("houseForm").scrollIntoView({behavior:"smooth"});
+}
+
+function deleteHouse(id) {
+  if (!confirm("Ushbu xonadonni o'chirmoqchimisiz?")) return;
+  data.houses = data.houses.filter(x => x.id !== id);
+  if (saveData()) {
+    renderHouses();
+    renderStreetHouses();
+  }
+}
+
+/* KO'CHALAR */
+
+function renderStreetHouses() {
+  const street = document.getElementById("streetSelect").value;
+  const box = document.getElementById("streetHouses");
+
+  if (!street) {
+    box.innerHTML = '<div class="empty">Avval ko\'chani tanlang.</div>';
+    return;
+  }
+
+  const list = data.houses.filter(x => x.street === street);
+
+  if (!list.length) {
+    box.innerHTML = '<div class="empty">Bu ko\'chada xonadonlar hali kiritilmagan.</div>';
+    return;
+  }
+
+  box.innerHTML = list.map(x => `
+    <div class="record">
+      <h3>${escapeHTML(x.number)}-xonadon</h3>
+      <p><b>Egasi:</b> ${escapeHTML(x.head)}</p>
+      <p><b>Oila a'zolari:</b> ${x.members.length} nafar</p>
+      <button class="btn secondary" onclick="editHouse('${x.id}')">Ko'rish / tahrirlash</button>
+    </div>
+  `).join("");
+}
+
+document.getElementById("streetSelect").addEventListener("change", renderStreetHouses);
+document.getElementById("filterStreet").addEventListener("change", renderHouses);
+document.getElementById("houseSearch").addEventListener("input", renderHouses);
+
+fillStreetOptions();
+loadData();
+updateStats();
+renderStaff();
+renderHouses();
+</script>
+</body>
+</html>
